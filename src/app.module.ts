@@ -1,10 +1,10 @@
 import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
+import { APP_INTERCEPTOR } from '@nestjs/core';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
 import { TaskModule } from './modules/tasks/task.module';
 import { MongoDbConfig } from './configs/database.config';
-import { APP_INTERCEPTOR } from '@nestjs/core';
 import { ExceptionInterceptor } from './lib/application/interceptors/exception.interceptor';
 import { AuthModule } from './modules/auth/auth.module';
 

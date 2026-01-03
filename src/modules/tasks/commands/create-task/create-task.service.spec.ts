@@ -8,7 +8,6 @@ describe('CreateTaskService', () => {
   let service: CreateTaskService;
   let repo: TaskRepository;
 
-  // Mock repository object
   const mockTaskRepo = {
     create: jest.fn().mockResolvedValue(true),
   };
@@ -33,7 +32,7 @@ describe('CreateTaskService', () => {
       TaskModel.create({
         title: 'Task 1',
         description: 'Description 1',
-        status: TaskStatus.Pending,
+        status: TaskStatus.PENDING,
         dueDate: new Date('2026-01-01'),
         taskId: 'uuid-1234',
         createdAt: new Date().toISOString(),

@@ -28,7 +28,6 @@ export class ExceptionInterceptor implements NestInterceptor {
             err.status === 400;
           // Transforming class-validator errors to a different format
           if (isClassValidatorError) {
-            console.log('HELLO =======>');
             const newErr = this.badrequest(err);
             return throwError(() => newErr);
           }

@@ -1,4 +1,4 @@
-import { Query, Body, Controller, Get, UseGuards } from '@nestjs/common';
+import { Query, Controller, Get, UseGuards } from '@nestjs/common';
 import { FindTaskQuery, TaskService } from './task.service';
 import { PaginatedQueryRequestDto } from 'src/lib/api/paginated-query.request.dto';
 import { FindTaskRequestDto } from './task.request.dto';

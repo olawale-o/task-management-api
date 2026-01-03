@@ -5,6 +5,8 @@ import {
   IsDate,
   IsNotEmpty,
   MinLength,
+  IsArray,
+  ValidateNested,
 } from 'class-validator';
 import { TaskStatus } from '../../task.types';
 
@@ -16,6 +18,7 @@ export class CreateTaskRequestDto {
   @IsOptional()
   description: string;
 
+  @IsOptional()
   @IsEnum(TaskStatus, {
     message:
       'Task status must be a valid value (pending, in_progress or completed)',
@@ -26,4 +29,11 @@ export class CreateTaskRequestDto {
   @Type(() => Date)
   @IsDate()
   dueDate: Date;
+}
+
+export class BulkCreateTaskDto {
+  @IsArray()
+  @ValidateNested({ each: true })
+  @Type(() => CreateTaskRequestDto)
+  tasks: CreateTaskRequestDto[];
 }

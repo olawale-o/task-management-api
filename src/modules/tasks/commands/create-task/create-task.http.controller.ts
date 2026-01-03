@@ -1,4 +1,10 @@
-import { Body, Controller, Post, UseGuards } from '@nestjs/common';
+import {
+  Body,
+  Controller,
+  ParseArrayPipe,
+  Post,
+  UseGuards,
+} from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import { routesV1 } from 'src/configs/api.route';
 import { CreateTaskRequestDto } from './create-task.request.dto';
@@ -11,7 +17,10 @@ import { JwtAuthGuard } from 'src/jwt.guard';
 export class CreateTaskController {
   constructor(private readonly taskService: CreateTaskService) {}
   @Post()
-  async create(@Body() createTaskDto: CreateTaskRequestDto[]): Promise<string> {
+  async create(
+    @Body(new ParseArrayPipe({ items: CreateTaskRequestDto }))
+    createTaskDto: CreateTaskRequestDto[],
+  ): Promise<string> {
     try {
       const tasks = createTaskDto.map((taskDto) =>
         TaskModel.create({

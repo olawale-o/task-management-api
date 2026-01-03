@@ -71,13 +71,25 @@ $ npm run test:cov
 - **Retries and Concurrency**: BullMQ provides built-in support for job retries, delayed jobs, and controlling the number of concurrent workers.
 
 ### What would you improve with more time?
-- **Integration Testing**: Expand the test suite beyond service unit tests to include E2E (End-to-End) tests using Supertest.
+### User-Task Ownership:
 
-- **API Documentation**: Integrate Swagger (OpenAPI) to provide an interactive UI for API exploration and testing.
+**Current State**: The API currently operates on a "Global Task Pool" model where any authenticated user can CRUD  task.
 
-- **Soft Deletes**: Implement a deletedAt field instead of permanent deletion to allow for data recovery.
+**Improvement**: I would modify the Task schema to include a createdBy field (storing the ObjectId of the User).
 
-- **Advanced Filtering**: Add pagination and sorting (e.g., sort by dueDate) to the task fetching endpoint.
+**Logic Change**: I would update the findOne, update, and delete methods to ensure the userId from the JWT payload matches the createdBy field on the task. This would prevent users from accidentally or maliciously modifying tasks that don't belong to them.
+
+### Expanded Testing:
+
+While service-level unit tests are implemented, I would add E2E (End-to-End) tests using Supertest to verify that the AuthGuards and ValidationPipes are working correctly in the full request-response lifecycle.
+
+### Automated Documentation:
+
+Implement Swagger (OpenAPI) via @nestjs/swagger. This would allow other developers or stakeholders to view and test all endpoints (including the bulk-create feature) through a web interface without needing Postman.
+
+### Soft Deletes:
+
+Instead of permanently removing a task from MongoDB, I would add a deletedAt timestamp. This allows for data recovery and better audit trails for the business.
 
 ## License
 

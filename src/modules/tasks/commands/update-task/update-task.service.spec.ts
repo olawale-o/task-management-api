@@ -1,3 +1,5 @@
+/* eslint-disable @typescript-eslint/unbound-method */
+/* eslint-disable @typescript-eslint/no-unsafe-call */
 import { Test, TestingModule } from '@nestjs/testing';
 import { TaskRepository } from '../../database/task.repository';
 import { UpdateTaskService } from './update-task.service';
@@ -56,12 +58,16 @@ describe('UpdateTaskService.execute (Update)', () => {
   });
 
   it('should call update with updatedAt when status flag is false', async () => {
-    const dto = { title: 'New Title' };
+    const dto = {
+      title: 'New Title',
+      status: TaskStatus.PENDING,
+      dueDate: new Date('2020-09-01'),
+      description: 'description',
+    };
     repo.findById.mockResolvedValue(mockTaskEntity);
 
     await service.execute('123', dto, false);
 
-    // Verify update was called with the DTO and a string date
     expect(mockTaskEntity.update).toHaveBeenCalledWith(
       expect.objectContaining({
         title: 'New Title',

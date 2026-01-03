@@ -2,10 +2,26 @@ import { Module } from '@nestjs/common';
 import { MongooseModule } from '@nestjs/mongoose';
 import { AppController } from './app.controller';
 import { AppService } from './app.service';
+import { TaskModule } from './modules/tasks/task.module';
+import { MongoDbConfig } from './configs/database.config';
+import { APP_INTERCEPTOR } from '@nestjs/core';
+import { ExceptionInterceptor } from './lib/application/interceptors/exception.interceptor';
+import { AuthModule } from './modules/auth/auth.module';
+
+const interceptors = [
+  {
+    provide: APP_INTERCEPTOR,
+    useClass: ExceptionInterceptor,
+  },
+];
 
 @Module({
-  imports: [MongooseModule.forRoot('mongodb://127.0.0.1:27017/taskdb')],
+  imports: [
+    MongooseModule.forRoot(MongoDbConfig.databaseUrl),
+    TaskModule,
+    AuthModule,
+  ],
   controllers: [AppController],
-  providers: [AppService],
+  providers: [AppService, ...interceptors],
 })
 export class AppModule {}

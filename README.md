@@ -41,6 +41,78 @@ $ npm run test
 $ npm run test:cov
 ```
 
+## ENDPOINT
+**ALL ENDPOINTS WERE TESTED VIA POSTMAN CLIENT**
+- To create user account
+```
+POST `http://localhost:3000/api/v1/auth`
+payload
+{
+  username: "username",
+  password: "password",
+  email: "email"
+}
+```
+```
+- To authenticate user
+POST `http://localhost:3000/api/v1/auth/login`
+payload
+{
+  username: "username or email",
+  password: "password",
+}
+```
+```
+- To create task(s)
+POST `http://localhost:3000/api/v1/tasks`
+payload
+[
+  {
+    title: "title", (required)
+    description: "dsecription", (optional)
+    status: "pending", (must be pending, in_progress or completed)
+    dueDate: "2020-01-01", (optional)
+  }
+]
+```
+```
+- To get a task
+GET `http://localhost:3000/api/v1/tasks/:id`
+```
+```
+- To get all tasks
+GET `http://localhost:3000/api/v1/tasks?limit=5`
+```
+```
+- To filter all tasks by status
+GET `http://localhost:3000/api/v1/tasks?limit=5&status=completed`
+```
+```
+- To delete a task
+DELETE `http://localhost:3000/api/v1/tasks/:id`
+```
+```
+- To update a task only
+PUT `http://localhost:3000/api/v1/tasks/:id`
+payload
+{
+  title: "title"
+  description: "dsecription"
+  "status": "pending", (must be pending, in_progress or completed)
+  "dueDate": "2020-01-01"
+}
+```
+```
+- To update a task status only
+**PUT** `http://localhost:3000/api/v1/tasks/:id/status`
+payload
+{
+  title: "title",
+  description: "dsecription",
+  status: "pending",
+  dueDate: "2020-01-01"
+}
+```
 
 ## Key Decision
 - **Business Logic Guard**: I implemented a specific check in the update and delete methods of the Task Service to verify the status of a task before proceeding. If a task is completed, the API returns a 400 Bad Request or 403 Forbidden to enforce the business rule.
